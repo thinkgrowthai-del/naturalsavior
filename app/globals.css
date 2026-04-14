@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@200;300;400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream: #FAF6F1;
+  --cream-deep: #F2EBE0;
+  --gold: #C4A96A;
+  --gold-light: #E8D9B4;
+  --sage: #8A9E84;
+  --sage-light: #C8D4C3;
+  --lilac: #E8E0F0;
+  --lilac-mid: #C9BEDD;
+  --warm-text: #3D3530;
+  --muted-text: #7A6E68;
+  --light-text: #A89E98;
+  --parchment: #FEFDFB;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--warm-text);
+  font-family: 'Jost', system-ui, sans-serif;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ── Typography ─────────────────────── */
+.font-serif {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* ── Fade-in animations ─────────────── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.delay-1 { transition-delay: 0.15s; }
+.delay-2 { transition-delay: 0.30s; }
+.delay-3 { transition-delay: 0.45s; }
+.delay-4 { transition-delay: 0.60s; }
+
+/* ── Divider lines ──────────────────── */
+.gold-divider {
+  height: 0.5px;
+  background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+  border: none;
+}
+
+/* ── Button ─────────────────────────── */
+.btn-ghost {
+  display: inline-block;
+  padding: 0.95rem 2.8rem;
+  border: 0.5px solid var(--gold);
+  color: var(--warm-text);
+  font-family: 'Jost', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 300;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  text-decoration: none;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.5s ease, color 0.5s ease, letter-spacing 0.5s ease;
+  border-radius: 2px;
+}
+.btn-ghost:hover {
+  background: var(--gold);
+  color: var(--parchment);
+  letter-spacing: 0.32em;
+}
+
+/* ── Section label ──────────────────── */
+.section-label {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 300;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ── Scrollbar ──────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--gold-light); border-radius: 2px; }
+
+/* ── Scroll line animation ──────────── */
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; transform: scaleY(1); }
+  50%       { opacity: 0.8; transform: scaleY(1.2); }
+}
+.scroll-line-anim {
+  animation: scrollPulse 2s infinite ease-in-out;
+}
